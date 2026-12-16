@@ -63,6 +63,7 @@ function Seamless(const AData: TSamples; const AFrames, AFade: Integer): TSample
 var
   K: Single;
 begin
+  Assert((AFade <= AFrames) and (Length(AData) >= (AFrames + AFade) * 2));
   Result := Copy(AData, 0, AFrames * 2);
   for var I := 0 to AFade - 1 do
   begin
@@ -116,6 +117,7 @@ end;
 function SynthWind: TSamples;
 const
   Frames = 10 * 48000;
+  Fade = 48000;
 var
   Brown, Lo: array[0..1] of Single;
   T, Gust: Single;
@@ -134,7 +136,7 @@ begin
     end;
   end;
   // Начало шума «разгоняется» из нуля: вплавляем конец в начало
-  Result := Seamless(Result + Copy(Result, 0, 48000), Frames, 48000);
+  Result := Seamless(Result + Copy(Result, 0, 2 * Fade), Frames, Fade);
   Normalize(Result, 0.7);
 end;
 
